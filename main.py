@@ -19,12 +19,15 @@ FORMULA = (
 
 
 def main():
+    # Gate check: entry must be 1-280 UTF-8 characters, not only whitespace.
+    assert 1 <= len(FORMULA) <= 280, f"formula length {len(FORMULA)} outside 1-280"
+    assert FORMULA.strip(), "formula must not be only whitespace"
     out_dir = os.environ.get("OUTPUT_DIR", "/output/entry.txt")
     out_path = out_dir if out_dir.endswith("entry.txt") else os.path.join(out_dir, "entry.txt")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(FORMULA)
-    print(f"wrote {out_path} ({len(FORMULA)} chars)")
+    print(f"wrote {out_path} ({len(FORMULA)} chars, {len(FORMULA.encode('utf-8'))} bytes)")
 
 
 if __name__ == "__main__":
